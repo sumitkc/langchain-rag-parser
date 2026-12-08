@@ -1,0 +1,38 @@
+00:00:30 - Host:
+Perimeter firewalls are no longer enough. Let's discuss zero trust security.
+
+00:00:50 - Guest:
+Zero trust means never trust, always verify. Every request is authenticated and authorised regardless of whether it comes from inside or outside the network.
+
+00:02:00 - Host:
+What are the building blocks?
+
+00:02:10 - Guest:
+Strong identity with multi-factor authentication, device posture checks, least-privilege access and micro-segmentation so that a compromised service cannot reach everything else.
+
+00:03:25 - Host:
+How does this apply to APIs?
+
+00:03:35 - Guest:
+Short-lived tokens, mutual TLS between services, and per-endpoint scopes. Log every access decision so you can investigate later.
+
+00:04:50 - Host:
+How do you detect attacks?
+
+00:05:00 - Guest:
+Anomaly detection on logs and network flows. Machine learning can flag unusual login times or data exfiltration patterns, but tuning is vital, because too many false positives cause alert fatigue and real attacks get ignored.
+
+00:06:30 - Host:
+Where does streaming fit?
+
+00:06:40 - Guest:
+Security events from endpoints and cloud services flow through a streaming pipeline such as Kafka into a SIEM, so detection happens in near real time rather than in nightly batches.
+
+00:08:00 - Host:
+Biggest human factor?
+
+00:08:10 - Guest:
+Phishing. Training and phishing-resistant authentication like passkeys cut risk more than any appliance.
+
+00:09:20 - Host:
+Thanks for the practical tips.

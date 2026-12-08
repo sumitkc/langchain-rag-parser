@@ -1,0 +1,38 @@
+00:00:40 - Host:
+Today: how product management changes when the product includes AI.
+
+00:01:00 - Guest:
+The biggest shift is uncertainty. Traditional features either work or they do not. AI features work some percentage of the time, so you manage quality as a distribution.
+
+00:02:10 - Host:
+How do you define success?
+
+00:02:20 - Guest:
+Pick a business metric and a model metric. For a support bot that could be resolution rate and answer accuracy. Agree on thresholds before building.
+
+00:03:30 - Host:
+What about failure handling?
+
+00:03:40 - Guest:
+Design the unhappy path first. Show confidence, let users correct the output, and provide a human fallback. For fraud or healthcare, the cost of a false positive and a false negative are very different, so product must set that trade-off.
+
+00:05:00 - Host:
+Should PMs learn the technology?
+
+00:05:10 - Guest:
+Yes, at least the basics: what data you have, how labels are created, and how evaluation works. You do not need to train models, but you do need to read an evaluation report.
+
+00:06:30 - Host:
+How do you test ideas cheaply?
+
+00:06:40 - Guest:
+Prototype with an off-the-shelf language model and a small set of real examples. If it cannot work in a prototype with a good prompt, a custom model will not rescue it.
+
+00:08:00 - Host:
+How do you build trust?
+
+00:08:10 - Guest:
+Transparency. Cite sources, explain why a recommendation was made and give users control. Trust is earned through consistency over time.
+
+00:09:15 - Host:
+Thank you.

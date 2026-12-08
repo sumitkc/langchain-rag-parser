@@ -1,0 +1,38 @@
+00:00:45 - Host:
+Healthcare is one of the most promising and most sensitive areas for AI. Let's dig in.
+
+00:01:05 - Guest:
+The clearest wins are in imaging. Models can flag suspicious regions in X-rays, CT scans and retinal photos, helping radiologists prioritise urgent cases.
+
+00:02:15 - Host:
+What about accuracy?
+
+00:02:25 - Guest:
+Sensitivity and specificity both matter. A false negative misses a disease, while false positives cause unnecessary follow-ups, anxiety and cost. Clinics tune the threshold to the clinical context.
+
+00:03:45 - Host:
+How is patient data protected?
+
+00:03:55 - Guest:
+Data privacy is paramount. We de-identify records, restrict access by role, encrypt everything and follow regulations like HIPAA. Federated learning lets hospitals train a shared model without moving raw patient data.
+
+00:05:20 - Host:
+Do doctors trust it?
+
+00:05:30 - Guest:
+Only when the tool explains itself and fits the workflow. Heatmaps showing why a region was flagged help. The AI is decision support, and the clinician stays accountable.
+
+00:06:50 - Host:
+What about bias?
+
+00:07:00 - Guest:
+If training data underrepresents certain groups, performance drops for them. We audit results by demographic and gather more diverse data.
+
+00:08:15 - Host:
+Real-time uses?
+
+00:08:25 - Guest:
+Streaming vital signs from ICU monitors into models that predict sepsis hours early. Event streaming platforms make that possible, but alarms must be tuned to avoid alert fatigue.
+
+00:09:40 - Host:
+Fascinating. Thank you.

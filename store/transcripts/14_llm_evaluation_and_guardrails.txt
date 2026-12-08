@@ -1,0 +1,38 @@
+00:00:35 - Host:
+Large language models are in production everywhere. How do we know they are any good? Today: evaluation and guardrails.
+
+00:01:00 - Guest:
+Start with a golden set of real questions and expected answers. Without that, every change is a guess. Include easy cases, hard cases and adversarial ones.
+
+00:02:10 - Host:
+How do you score free-text answers?
+
+00:02:20 - Guest:
+Combine methods. Exact checks for facts, human review for a sample and LLM-as-judge for scale, calibrated against the humans. Track faithfulness to the sources and answer relevance.
+
+00:03:45 - Host:
+In RAG systems?
+
+00:03:55 - Guest:
+Evaluate retrieval separately from generation. If the right chunk is not retrieved, no prompt can fix it. Measure recall of the relevant passages, then check that the answer sticks to the context.
+
+00:05:20 - Host:
+Guardrails?
+
+00:05:30 - Guest:
+Input filters for prompt injection, output checks for sensitive data and policy violations, and structured outputs so downstream code can validate responses.
+
+00:06:50 - Host:
+False positives again?
+
+00:07:00 - Guest:
+Over-aggressive guardrails block legitimate users. Like fraud systems, you balance blocking bad inputs against frustrating good ones, and review the blocked samples regularly.
+
+00:08:20 - Host:
+Monitoring in production?
+
+00:08:30 - Guest:
+Log prompts, retrieved context and outputs with user feedback. Look at thumbs-down cases weekly. They are your best source of new test cases.
+
+00:09:40 - Host:
+Thank you.

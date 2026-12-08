@@ -1,0 +1,38 @@
+00:00:50 - Host:
+Cloud bills keep growing. Today we talk about FinOps and cloud cost optimisation.
+
+00:01:10 - Guest:
+The first step is visibility. Tag every resource by team and product, then report spend weekly. You cannot reduce what nobody can see.
+
+00:02:15 - Host:
+Where is the low-hanging fruit?
+
+00:02:25 - Guest:
+Rightsizing. Most instances run at ten to twenty percent utilisation. Shrinking them or moving to autoscaling saves thirty percent without any code change.
+
+00:03:40 - Host:
+Reserved capacity?
+
+00:03:50 - Guest:
+Commit to savings plans for the steady baseline, and keep spiky workloads on demand or spot. Spot instances suit batch jobs and model training that can tolerate interruption.
+
+00:05:10 - Host:
+What about data and storage costs?
+
+00:05:20 - Guest:
+Storage tiering and retention policies. Logs and streaming platforms like Kafka can quietly become your biggest line item if retention is set to forever. Tiered storage moves cold data to cheap object storage.
+
+00:06:50 - Host:
+Do engineers care about cost?
+
+00:07:00 - Guest:
+They do when it is shown in their own dashboards. Put cost per feature or cost per request next to latency and error rate, and behaviour changes quickly.
+
+00:08:20 - Host:
+And AI workloads?
+
+00:08:30 - Guest:
+GPU hours are expensive. Batch your inference, cache repeated requests, use smaller models where quality allows, and shut down idle notebooks. Budget alerts are essential.
+
+00:09:40 - Host:
+Great advice. Thanks.

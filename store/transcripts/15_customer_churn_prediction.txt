@@ -1,0 +1,38 @@
+00:00:40 - Host:
+Keeping customers is cheaper than finding new ones. Today we discuss churn prediction.
+
+00:01:00 - Guest:
+Churn models estimate the probability a customer will leave in the next period. Inputs include usage, support tickets, billing events and engagement trends.
+
+00:02:15 - Host:
+How do you define churn?
+
+00:02:25 - Guest:
+That is the hardest part. For subscriptions it is cancellation, but for free products you define inactivity windows. A fuzzy label gives a fuzzy model.
+
+00:03:40 - Host:
+Which models work?
+
+00:03:50 - Guest:
+Gradient boosted trees are a strong baseline and easy to explain. We add survival analysis to predict when churn will happen, not just if.
+
+00:05:10 - Host:
+How do you act on predictions?
+
+00:05:20 - Guest:
+A score alone changes nothing. Pair it with interventions: a call from customer success, a discount, or product education. Then run experiments to measure uplift.
+
+00:06:45 - Host:
+Pitfalls?
+
+00:06:55 - Guest:
+Leakage, where features include information from after the customer decided to leave. And false positives: wasting discounts on customers who would have stayed anyway. Use uplift modelling to target persuadable ones.
+
+00:08:25 - Host:
+Real-time signals?
+
+00:08:35 - Guest:
+Yes. Streaming product events lets you trigger a nudge when usage drops, rather than waiting for the monthly report.
+
+00:09:45 - Host:
+Thanks for sharing.

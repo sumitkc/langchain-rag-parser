@@ -1,0 +1,38 @@
+00:00:40 - Host:
+Dashboards are only as good as the data behind them. Let's talk data quality and observability.
+
+00:01:00 - Guest:
+Data quality has dimensions: completeness, accuracy, consistency, timeliness and uniqueness. Define checks for each critical dataset and run them automatically.
+
+00:02:15 - Host:
+Where do problems start?
+
+00:02:25 - Guest:
+Usually upstream. A producer renames a field, a source system changes units, a job silently fails. Data contracts between producers and consumers prevent most surprises.
+
+00:03:50 - Host:
+What is data observability?
+
+00:04:00 - Guest:
+Monitoring freshness, volume, schema and distribution of data, the way we monitor services. Alert when yesterday's row count is half the usual or a column is suddenly all null.
+
+00:05:25 - Host:
+How does this matter for machine learning?
+
+00:05:35 - Guest:
+Hugely. Bad features produce bad predictions. Many production model failures are data issues, not model issues, which is why MLOps teams validate inputs before scoring.
+
+00:06:55 - Host:
+And streaming data?
+
+00:07:05 - Guest:
+Validate at the edge. With Kafka, use a schema registry and reject malformed events into a dead letter queue so one bad producer does not poison every consumer.
+
+00:08:25 - Host:
+How do you build a culture of quality?
+
+00:08:35 - Guest:
+Make ownership clear. Every dataset has an owner, an SLA and documentation. Publish quality scores so teams see them.
+
+00:09:45 - Host:
+Thank you for that.

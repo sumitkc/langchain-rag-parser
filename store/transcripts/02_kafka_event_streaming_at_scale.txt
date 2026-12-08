@@ -1,0 +1,44 @@
+00:00:40 - Host:
+This episode is about running Kafka at scale. My guest has operated clusters handling millions of events per second.
+
+00:01:05 - Guest:
+The first lesson is partitioning. Your partition key decides ordering and parallelism, so choosing something like customer id keeps related events in order while spreading load across brokers.
+
+00:02:10 - Host:
+What do teams get wrong most often?
+
+00:02:25 - Guest:
+They treat Kafka like a database or a queue. It is a distributed log. Consumers track offsets, and you can replay history, which is powerful for rebuilding state after a bug.
+
+00:03:30 - Host:
+How do you keep consumers from falling behind?
+
+00:03:45 - Guest:
+Monitor consumer lag per partition, scale consumers up to the partition count, and keep processing idempotent. At-least-once delivery means duplicates will happen, so design for it.
+
+00:05:00 - Host:
+Exactly-once semantics, is it real?
+
+00:05:15 - Guest:
+Within Kafka transactions, yes, but across external systems you still need idempotent writes. I tell teams not to rely on magic and to use deduplication keys.
+
+00:06:20 - Host:
+Where do you see Kafka used outside of analytics?
+
+00:06:35 - Guest:
+Fraud detection and payments are big, because you need to react to events in real time. Also IoT telemetry, order processing and change data capture from databases into search or caches.
+
+00:07:50 - Host:
+What about schema management?
+
+00:08:05 - Guest:
+Use a schema registry from day one. Backward-compatible Avro or Protobuf schemas let producers and consumers evolve independently, and that avoids painful outages.
+
+00:09:10 - Host:
+Any advice on retention and cost?
+
+00:09:25 - Guest:
+Tiered storage helps a lot. Keep hot data on fast disks and push older segments to object storage. Set retention based on how far back consumers realistically need to replay.
+
+00:10:30 - Host:
+Thank you, very practical.

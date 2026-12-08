@@ -1,0 +1,38 @@
+00:00:35 - Host:
+Data privacy rules shape every product team's roadmap. Today: GDPR and beyond.
+
+00:00:55 - Guest:
+The core principles are lawful basis, purpose limitation and data minimisation. Collect only what you need, tell people why, and delete it when the purpose ends.
+
+00:02:10 - Host:
+What rights do individuals have?
+
+00:02:20 - Guest:
+Access, correction, deletion and portability. That means you must know where personal data lives, including backups, analytics stores and event streams.
+
+00:03:35 - Host:
+Streams are tricky.
+
+00:03:45 - Guest:
+They are. If personal data flows through Kafka topics with long retention, deletion requests become hard. Techniques include encrypting per-user and discarding the key, or tokenising identifiers before publishing.
+
+00:05:15 - Host:
+How does this affect machine learning?
+
+00:05:25 - Guest:
+Training data counts as personal data. Document what went into a model, anonymise where possible and consider differential privacy. Fraud and healthcare models are especially sensitive.
+
+00:06:50 - Host:
+What about AI assistants and RAG systems?
+
+00:07:00 - Guest:
+Be careful what you index. Redact personal details from transcripts and documents before embedding, and apply access control at retrieval time so users only see what they are allowed to see.
+
+00:08:25 - Host:
+Practical first steps?
+
+00:08:35 - Guest:
+Build a data inventory, appoint an owner, run privacy impact assessments for new features, and make deletion a tested workflow, not a manual scramble.
+
+00:09:40 - Host:
+Thank you.

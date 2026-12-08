@@ -1,0 +1,38 @@
+00:00:40 - Host:
+AI coding assistants are everywhere. Do they really make developers more productive?
+
+00:01:00 - Guest:
+They help most with boilerplate, tests, documentation and exploring unfamiliar code. Gains are real but uneven, and the biggest are for well-defined tasks.
+
+00:02:15 - Host:
+Where do they struggle?
+
+00:02:25 - Guest:
+Large architectural decisions, subtle concurrency bugs and anything needing deep context about your system. The model can sound confident while being wrong.
+
+00:03:45 - Host:
+How should teams use them?
+
+00:03:55 - Guest:
+Treat output like a pull request from a junior colleague. Review it, run the tests and keep changes small. Your CI pipeline is the safety net.
+
+00:05:15 - Host:
+Security and privacy?
+
+00:05:25 - Guest:
+Do not paste secrets or customer data into tools without an agreement on data handling. Enterprise plans offer retention controls. Also scan generated code for vulnerabilities.
+
+00:06:50 - Host:
+Does it change hiring?
+
+00:07:00 - Guest:
+Fundamentals matter more. People who understand systems, testing and debugging get more from the tools. Juniors still need to learn why code works.
+
+00:08:20 - Host:
+How do you measure impact?
+
+00:08:30 - Guest:
+Not by lines of code. Track cycle time, review time, defect rates and developer satisfaction. Run a trial with a control group if you can.
+
+00:09:40 - Host:
+Thank you.

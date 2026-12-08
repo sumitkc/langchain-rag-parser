@@ -1,0 +1,38 @@
+00:00:35 - Host:
+Software has a carbon footprint. Today we talk about green software engineering.
+
+00:00:55 - Guest:
+Data centres use a significant share of global electricity. Energy efficiency, hardware utilisation and carbon-aware scheduling are the three levers we can control.
+
+00:02:10 - Host:
+Where do teams start?
+
+00:02:20 - Guest:
+Measure. Cloud providers publish emissions data per service. Combine it with your tagging so you see the footprint per product, just like cost reporting.
+
+00:03:40 - Host:
+Is it the same as cost optimisation?
+
+00:03:50 - Guest:
+Often aligned. Rightsizing instances, turning off idle environments and cleaning up unused storage cut both the bill and the emissions. But it is not identical, since the carbon intensity of the grid varies by region and hour.
+
+00:05:20 - Host:
+What about AI?
+
+00:05:30 - Guest:
+Training large models is energy hungry. Use smaller models when they are good enough, reuse pre-trained ones, batch inference and cache results. Schedule heavy training when the grid is greenest.
+
+00:06:55 - Host:
+Architecture choices?
+
+00:07:05 - Guest:
+Efficient code, compression, sensible data retention and avoiding chatty services. Even streaming pipelines should drop unneeded fields early so you store and move less data.
+
+00:08:30 - Host:
+How do you get buy-in?
+
+00:08:40 - Guest:
+Frame it with cost savings and customer expectations. Set targets, add sustainability to architecture reviews and celebrate wins.
+
+00:09:50 - Host:
+Thank you.

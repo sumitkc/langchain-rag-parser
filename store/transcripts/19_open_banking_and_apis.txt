@@ -1,0 +1,38 @@
+00:00:40 - Host:
+Open banking lets customers share financial data with third parties. Let's see how it works.
+
+00:01:00 - Guest:
+Regulation requires banks to expose APIs so that, with customer consent, fintechs can read account data or initiate payments. It increases competition and innovation.
+
+00:02:15 - Host:
+How is security handled?
+
+00:02:25 - Guest:
+OAuth 2.0 with explicit consent, strong customer authentication, mutual TLS and tight scopes. Tokens are short-lived and every call is logged for audit, in the spirit of zero trust.
+
+00:03:50 - Host:
+What about fraud?
+
+00:04:00 - Guest:
+New channels bring new fraud patterns, such as account takeover through third-party apps. Banks monitor API traffic in real time with machine learning, scoring each payment initiation and stepping up authentication when risk is high.
+
+00:05:30 - Host:
+Do the same techniques apply as in card fraud?
+
+00:05:40 - Guest:
+Largely yes: event streaming, behavioural profiles and a decision engine. And the same trade-off: block too much and you create false positives that push customers away.
+
+00:07:00 - Host:
+Customer data privacy?
+
+00:07:10 - Guest:
+Consent is granular and revocable. Customers see who has access and can withdraw it. Data minimisation applies to the fintechs too.
+
+00:08:25 - Host:
+What is next?
+
+00:08:35 - Guest:
+Open finance, covering pensions, insurance and investments, plus variable recurring payments. The API platform becomes the product.
+
+00:09:45 - Host:
+Thank you.

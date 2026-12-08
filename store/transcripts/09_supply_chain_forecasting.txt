@@ -1,0 +1,38 @@
+00:00:35 - Host:
+Supply chains were stress-tested in recent years. Today we look at demand forecasting and visibility.
+
+00:00:55 - Guest:
+Forecasting started with spreadsheets and moving averages. Today we blend historical sales, promotions, weather and even social signals in machine learning models.
+
+00:02:05 - Host:
+What makes forecasting hard?
+
+00:02:15 - Guest:
+Intermittent demand, new products with no history and sudden shocks. We use hierarchical forecasts and probabilistic outputs so planners see a range, not a single number.
+
+00:03:40 - Host:
+How does real-time data help?
+
+00:03:50 - Guest:
+Sensors and scanners emit events as pallets move. Streaming that data through Kafka gives a live view of inventory and shipments, and lets us re-plan when a truck is delayed.
+
+00:05:10 - Host:
+Anomaly detection?
+
+00:05:20 - Guest:
+Yes. Models flag unusual lead times or stock levels. The challenge is false alarms, so we rank alerts by financial impact to keep planners focused.
+
+00:06:40 - Host:
+Data quality?
+
+00:06:50 - Guest:
+Master data is messy: duplicate SKUs, inconsistent units. Cleaning it is half the project. Garbage in, garbage forecast.
+
+00:08:05 - Host:
+What is next?
+
+00:08:15 - Guest:
+Digital twins for simulating what-if scenarios, and tighter links between forecasting and automated replenishment. Humans stay in the loop for exceptions.
+
+00:09:30 - Host:
+Thank you for joining.

@@ -1,0 +1,38 @@
+00:00:30 - Host:
+Billions of devices generate data at the edge. Let's explore edge computing and IoT.
+
+00:00:50 - Guest:
+Sending everything to the cloud is slow and expensive. Edge computing processes data near the source for low latency, lower bandwidth costs and resilience when connectivity drops.
+
+00:02:05 - Host:
+Typical use cases?
+
+00:02:15 - Guest:
+Factory machines with vibration sensors, smart meters, connected vehicles and retail cameras. Predictive maintenance is a classic: detect a failing bearing before it stops the line.
+
+00:03:40 - Host:
+How does the data move?
+
+00:03:50 - Guest:
+Lightweight protocols like MQTT at the edge, then a gateway that forwards events into a streaming backbone such as Kafka in the cloud for storage, analytics and model training.
+
+00:05:15 - Host:
+Machine learning at the edge?
+
+00:05:25 - Guest:
+Small quantised models run on-device for anomaly detection. We train centrally, push the updated model over the air and monitor accuracy remotely.
+
+00:06:50 - Host:
+Challenges?
+
+00:07:00 - Guest:
+Device management, security and updates. Every device is an attack surface, so zero trust principles apply: unique identities, signed firmware and encrypted channels.
+
+00:08:25 - Host:
+Cost?
+
+00:08:35 - Guest:
+Filtering at the edge cuts cloud ingestion and storage bills substantially. Only send events that matter, plus periodic aggregates.
+
+00:09:40 - Host:
+Thanks for the insights.

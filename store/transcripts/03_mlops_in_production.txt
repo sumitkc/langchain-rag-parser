@@ -1,0 +1,41 @@
+00:00:30 - Host:
+Welcome. Today it is MLOps: getting machine learning models out of notebooks and into production.
+
+00:00:55 - Guest:
+The model is maybe ten percent of the work. The rest is data pipelines, deployment, monitoring and retraining. Teams underestimate that every time.
+
+00:02:00 - Host:
+What does a healthy pipeline look like?
+
+00:02:15 - Guest:
+Versioned data, reproducible training, a model registry, automated tests and a CI/CD flow that promotes a model from staging to production only when metrics pass agreed thresholds.
+
+00:03:30 - Host:
+Let's talk monitoring.
+
+00:03:40 - Guest:
+You need to watch data drift and concept drift. If the input distribution changes, accuracy silently decays. We track feature distributions, prediction distributions and, when labels arrive, precision and recall.
+
+00:05:00 - Host:
+Fraud models must drift fast.
+
+00:05:10 - Guest:
+Yes. In fraud detection attackers change behaviour, so retraining weekly is common. We also watch the false positive rate closely because it directly hurts customers and support costs.
+
+00:06:30 - Host:
+Batch or real-time serving?
+
+00:06:45 - Guest:
+Depends on the use case. Recommendations can be batch. Fraud scoring needs real-time inference, often fed by a streaming platform like Kafka and a feature store for low-latency lookups.
+
+00:08:00 - Host:
+What about rollbacks?
+
+00:08:10 - Guest:
+Use shadow deployments and canary releases. Run the new model alongside the old one, compare outputs, then shift traffic gradually. Always keep one-click rollback.
+
+00:09:20 - Host:
+Final advice for teams starting out?
+
+00:09:30 - Guest:
+Start simple, automate early and measure business metrics, not just accuracy. A model nobody trusts will not get used.

@@ -1,0 +1,38 @@
+00:00:30 - Host:
+Microservices or monolith? The debate never ends, so let's tackle it.
+
+00:00:45 - Guest:
+My honest answer is start with a well-structured monolith. Microservices solve organisational scaling problems, and they add operational complexity you pay for from day one.
+
+00:02:00 - Host:
+When do microservices make sense?
+
+00:02:10 - Guest:
+When multiple teams need to deploy independently, or parts of the system have very different scaling needs. Payments, search and notifications often split naturally.
+
+00:03:30 - Host:
+What are the hidden costs?
+
+00:03:40 - Guest:
+Network latency, distributed tracing, versioned APIs, data consistency across services and a heavier DevOps burden. Your cloud bill also grows with duplicated infrastructure.
+
+00:05:00 - Host:
+How do services communicate?
+
+00:05:10 - Guest:
+Synchronous calls for queries, and events for state changes. An event backbone like Kafka decouples services, so the order service does not need to know who consumes its events.
+
+00:06:30 - Host:
+Consistency?
+
+00:06:40 - Guest:
+Embrace eventual consistency, use the outbox pattern and sagas for multi-step workflows. Design compensating actions for failure.
+
+00:08:00 - Host:
+Middle ground?
+
+00:08:10 - Guest:
+A modular monolith with clear boundaries. You can extract a module into a service later when the need is proven.
+
+00:09:20 - Host:
+Wise words. Thank you.

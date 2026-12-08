@@ -1,0 +1,44 @@
+00:01:10 - Host:
+Today we are discussing real-time fraud detection and how modern banks protect customers while payments are still in flight.
+
+00:01:30 - Guest:
+Banks can use Kafka to capture transaction events the moment they happen. Every card swipe, transfer and login becomes an event on a topic that downstream services can consume.
+
+00:02:00 - Guest:
+On top of that stream we can use machine learning models to identify suspicious transaction patterns, for example a card used in two countries within ten minutes.
+
+00:03:00 - Host:
+What about false positives? Customers hate it when a legitimate purchase gets blocked.
+
+00:03:20 - Guest:
+We can use customer behavioural history to improve the model. If someone regularly travels and buys abroad, the model learns that this is normal for them and raises the threshold.
+
+00:04:10 - Host:
+How fast does the decision need to be?
+
+00:04:25 - Guest:
+Typically under 100 milliseconds, because the authorisation is waiting on us. That is why we keep features pre-computed in a low-latency store and only do a light lookup at scoring time.
+
+00:05:30 - Host:
+Do you use rules or models?
+
+00:05:40 - Guest:
+Both. Rules catch known attack patterns like velocity limits, and the model catches the unknown unknowns. The two scores are combined in a decision engine.
+
+00:06:50 - Host:
+And when the system is unsure?
+
+00:07:00 - Guest:
+We step up authentication. Instead of declining, we send a push notification asking the customer to confirm. That cuts false declines dramatically and keeps the customer experience smooth.
+
+00:08:15 - Host:
+What is the biggest challenge in practice?
+
+00:08:30 - Guest:
+Fraudsters adapt. Models drift quickly, so we retrain weekly and monitor precision and recall daily. Feedback from confirmed fraud cases is the most valuable training data we have.
+
+00:09:40 - Host:
+Great. Thanks for joining us.
+
+00:09:45 - Guest:
+Thanks for having me.

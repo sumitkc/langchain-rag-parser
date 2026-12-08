@@ -1,0 +1,38 @@
+00:00:30 - Host:
+Let's talk DevOps and continuous delivery. What does good look like?
+
+00:00:50 - Guest:
+Small changes, merged often, deployed automatically. Elite teams deploy many times a day with low failure rates because each change is tiny and well tested.
+
+00:02:00 - Host:
+What is in a good pipeline?
+
+00:02:10 - Guest:
+Build, unit tests, security scans, integration tests, then deployment to staging and production with automated smoke checks. If anything fails, the pipeline stops and tells you why.
+
+00:03:30 - Host:
+Infrastructure?
+
+00:03:40 - Guest:
+Infrastructure as code with Terraform, reviewed like application code. Environments become reproducible, and drift is easy to detect.
+
+00:04:55 - Host:
+How do you release safely?
+
+00:05:05 - Guest:
+Feature flags, canary releases and blue-green deployments. You separate deploy from release, so risky features can be switched off instantly without a rollback.
+
+00:06:25 - Host:
+Observability?
+
+00:06:35 - Guest:
+Metrics, logs and traces with service level objectives. Alert on symptoms users feel, not on every CPU spike, to avoid noisy alerts and false positives that wear out the on-call engineer.
+
+00:07:50 - Host:
+Does this apply to machine learning?
+
+00:08:00 - Guest:
+Absolutely. MLOps extends CI/CD with data and model validation, model registries and monitoring for drift.
+
+00:09:10 - Host:
+Thanks, very useful.

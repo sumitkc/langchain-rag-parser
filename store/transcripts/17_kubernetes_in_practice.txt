@@ -1,0 +1,38 @@
+00:00:35 - Host:
+Kubernetes is powerful and intimidating. Let's make it practical.
+
+00:00:55 - Guest:
+Kubernetes schedules containers across a cluster, restarts them when they fail and lets you declare the desired state. You describe what you want and the control loop makes it so.
+
+00:02:10 - Host:
+Who should use it?
+
+00:02:20 - Guest:
+Teams running many services who need autoscaling and portability. If you have one small app, a managed platform is simpler and cheaper.
+
+00:03:35 - Host:
+Common mistakes?
+
+00:03:45 - Guest:
+No resource requests and limits, so noisy neighbours starve each other. No readiness probes, so traffic hits pods that are not ready. And no cost visibility, so clusters sit over-provisioned.
+
+00:05:10 - Host:
+Stateful workloads?
+
+00:05:20 - Guest:
+Operators help. Running Kafka or databases on Kubernetes works with the right operators and persistent volumes, but treat storage and upgrades carefully.
+
+00:06:50 - Host:
+Security?
+
+00:07:00 - Guest:
+Network policies, pod security standards, secrets management and image scanning. Apply least privilege to service accounts.
+
+00:08:15 - Host:
+GitOps?
+
+00:08:25 - Guest:
+Store manifests in Git and let a controller like Argo CD sync the cluster. Every change is reviewed, auditable and reversible, which fits nicely with CI/CD.
+
+00:09:35 - Host:
+Thank you.

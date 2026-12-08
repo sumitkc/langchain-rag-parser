@@ -1,0 +1,41 @@
+00:00:35 - Host:
+Everyone is building chat-with-your-documents tools. Today we unpack retrieval augmented generation, or RAG.
+
+00:01:00 - Guest:
+RAG means you retrieve relevant passages from your own data and give them to a language model as context, so the answer is grounded in your content rather than the model's memory.
+
+00:02:05 - Host:
+Where do you start?
+
+00:02:15 - Guest:
+Chunking. You split documents into passages of a few hundred tokens, ideally on natural boundaries, with a little overlap so ideas are not cut in half. Each chunk is turned into an embedding vector.
+
+00:03:30 - Host:
+And where do those vectors live?
+
+00:03:40 - Guest:
+In a vector database. For small projects SQLite with a vector extension is enough. For millions of documents you might use Postgres with pgvector or a dedicated store like Qdrant or Chroma.
+
+00:04:55 - Host:
+Is vector search enough?
+
+00:05:05 - Guest:
+Not always. Hybrid search, combining keyword and vector results, catches exact terms like product names that embeddings blur. Merging with reciprocal rank fusion works well.
+
+00:06:20 - Host:
+What about answers that span many documents?
+
+00:06:30 - Guest:
+Retrieve broadly, cap how many chunks come from one source, and ask the model to summarise by source. That gives a cross-document overview instead of ten near-duplicate passages.
+
+00:07:45 - Host:
+How do you stop hallucinations?
+
+00:07:55 - Guest:
+Instruct the model to use only the provided context, cite sources, and say so when the context does not contain the answer. Then evaluate with a set of real questions.
+
+00:09:10 - Host:
+Any common mistake?
+
+00:09:20 - Guest:
+Skipping evaluation. Teams tune prompts by feel. Build a small test set, check retrieval quality first, and only then tune generation.
