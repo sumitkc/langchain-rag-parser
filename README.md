@@ -2,7 +2,7 @@
 
 Ask questions across a library of podcast episodes and get one summary that draws on all of them.
 
-> "What was discussed about Kafka across all episodes?" returns an overview, a per-episode breakdown with timestamps, and the common themes and differences.
+> "What was discussed about Kafka across all episodes?" returns an overview, a per-episode breakdown with timestamps and inline citations, and the common themes and differences.
 
 Transcripts (or audio, which is transcribed first) are split into chunks, embedded, and stored in a Chroma vector database. A question retrieves the best chunks from every episode, and an LLM writes the summary from them.
 
@@ -17,9 +17,11 @@ QUERY             question → embed ─→ vector top-40 ─┐
                   → prompt grouped by episode → gpt-4o-mini → streamed to the chat UI
 ```
 
+- **Question-based chunking:** each chunk is one question plus every reply (from any number of speakers) until the next question, so retrieval and citations line up with real exchanges. See [Chunking](#chunking).
 - **Hybrid search:** vector search finds matches by meaning, keyword search (BM25) catches exact terms, and Reciprocal Rank Fusion merges the two lists.
 - **Per-episode cap:** at most 4 chunks per episode, so the answer covers many episodes instead of one.
-- **Re-runnable:** ingest hashes each file and skips unchanged ones, so adding episodes is cheap.
+- **Citations:** excerpts are numbered `[1]`, `[2]`, ... in the prompt, the model cites them inline, and a **Sources** list (episode and time range) is appended from the retrieved data, so it only lists excerpts the answer actually cited.
+- **Re-runnable:** ingest hashes each file (plus the chunking settings) and skips unchanged ones. Changing the chunking settings re-ingests automatically.
 
 ## Stack
 
@@ -39,27 +41,28 @@ backend/
   app/
     api/routes/      ask.py (POST /ask-streaming, /ask-text), episodes.py (GET /episodes), health.py
     rag/
-      chunking.py    parse "HH:MM:SS - Speaker:" transcripts, chunk by speaker turn
-      embeddings.py  batched OpenAI embeddings
+      chunking.py      parse "HH:MM:SS - Speaker:" transcripts; question-based and token-based chunking
       chroma_store.py  Chroma store: ingest + hybrid search (vector + BM25, RRF, per-episode cap)
-      answer.py      prompt building and streaming
-      transcribe.py  CLI: audio → transcripts (→ Chroma with --ingest)
-    core/config.py   settings (env overridable)
+      answer.py        prompt building, citations and streaming
+      transcribe.py    CLI: audio → transcripts (→ Chroma with --ingest)
+    core/config.py     settings (env overridable)
+  main.py            FastAPI app (uvicorn main:app)
+  ingest.py          CLI: transcripts → Chroma (--show-chunks, --dry-run)
   tests/             pytest suite
 frontend/            Next.js chat UI
 store/
-  transcripts/       .txt/.md transcripts (20 samples included)
+  transcripts/       .txt/.md transcripts (25 samples included)
   audio/             audio files (5 short samples included)
-  chroma/             generated vector database (git-ignored)
+  chroma/            generated vector database (git-ignored)
 ```
 
 ## Setup
 
-You need Python 3.11+, Node.js, and an OpenAI API key.
+You need Python 3.12 or 3.13, Node.js, and an OpenAI API key. Python 3.15 does not work yet: Chroma depends on `onnxruntime`, which has no wheel for it.
 
-**Backend** (from `backend/`):
+**Backend** (from `backend/`, Windows cmd):
 ```
-python -m venv .venv
+py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 ```
 Create `backend/.env`:
@@ -91,9 +94,13 @@ An optional first line `Title: My Episode` sets the title. Otherwise it comes fr
 
 Then, from `backend/`:
 ```
-.venv\Scripts\python ingest.py
+.venv\Scripts\python ingest.py                  # chunk, embed and store
+.venv\Scripts\python ingest.py --show-chunks    # also print every chunk before it is stored
+.venv\Scripts\python ingest.py --dry-run        # chunk and print only: no OpenAI calls, nothing stored
 ```
-In VS Code you can use the **Backend: Ingest Transcripts** run config.
+`--preview N` limits how many characters of each chunk are printed (`--preview 0` prints all of it). In VS Code you can use the **Backend: Ingest Transcripts** run config.
+
+To rebuild from scratch, delete `store/chroma` and re-run ingest.
 
 ### 2. Or start from audio
 
@@ -112,12 +119,23 @@ Notes: audio over 25 MB is compressed and split into 30-minute pieces, and speak
 .venv\Scripts\uvicorn main:app --reload     # http://127.0.0.1:8000
 
 # frontend/
-npm run dev                                      # http://localhost:3000
+npm run dev                                 # http://localhost:3000
 ```
 Or use the **Full Stack: Backend + Frontend** compound launch config in VS Code. Then ask a question in the chat, for example:
 
 - "What was discussed about Kafka across all episodes?"
 - "Summarise what the episodes said about false positives."
+
+## Chunking
+
+Set with `CHUNK_STRATEGY` (see [Configuration](#configuration)).
+
+- **`question` (default):** a turn that ends with `?` starts a new chunk. The chunk keeps every reply, from any number of speakers, until the next question. Consecutive questions stay together, and whatever precedes the first question (the intro) forms the first chunk. A group longer than `CHUNK_QA_MAX_TOKENS` is split by size as a safety net.
+- **`tokens`:** packs whole speaker turns into chunks of up to `CHUNK_MAX_TOKENS`, repeating `CHUNK_OVERLAP_TURNS` turn(s) at the start of the next chunk. It works on any transcript, with or without questions.
+
+Chunking runs locally and makes no API calls. Only embedding the chunks calls OpenAI.
+
+Known limits of `question`: it only looks at the end of a turn, so a question followed by more text in the same turn ("What about X? Customers hate Y.") does not start a new chunk, and the sign-off at the end of an episode lands in the last chunk.
 
 ## API
 
@@ -137,6 +155,7 @@ Set these in `backend/.env` (all optional except the key):
 | `OPENAI_API_KEY` | none | Required |
 | `OPENAI_MODEL` | `gpt-4o-mini` | Model that writes the answer |
 | `TRANSCRIBE_MODEL` | `gpt-4o-transcribe-diarize` | Audio transcription model |
+| `EMBEDDING_MODEL` | `text-embedding-3-small` | OpenAI embedding model |
 | `TOP_K` | `24` | Chunks sent to the LLM |
 | `MAX_CHUNKS_PER_EPISODE` | `4` | Cap per episode |
 | `CHROMA_DIR` | `store/chroma` | Chroma persistence directory |
@@ -148,7 +167,7 @@ Set these in `backend/.env` (all optional except the key):
 | `TRANSCRIPTS_DIR` | `store/transcripts` | Where transcripts live |
 | `CORS_ORIGINS` | `http://localhost:3000` | Allowed frontend origins |
 
-If you change the embedding model or dimension, delete `store/chroma` and re-run ingest.
+Changing the chunking settings re-ingests the affected files automatically. If you change the embedding model, delete `store/chroma` and re-run ingest, because vectors from different models can't be compared.
 
 ## Tests
 
@@ -156,7 +175,7 @@ From `backend/`:
 ```
 .venv\Scripts\python -m pytest
 ```
-The tests use a fake OpenAI client, so they run offline and cost nothing.
+The tests use fake embeddings and a fake chat client with an in-memory Chroma store, so they run offline and cost nothing.
 
 ## Privacy
 
