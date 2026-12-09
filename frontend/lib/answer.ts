@@ -102,7 +102,7 @@ export function parseAnswer(content: string): ParsedAnswer {
   const cut = content.lastIndexOf(SOURCES_MARKER);
   let main = cut === -1 ? content : content.slice(0, cut);
   // drop a "Sources" list the model wrote itself, so only the app-generated one is shown
-  const own = main.search(/^[ \t]*(?:#{1,4}[ \t]+|\*\*)?Sources:?\**[ \t]*$/im);
+  const own = main.search(/^[ \t]*(?:#{1,6}[ \t]+)?[*_]*(?:Sources|References)[*_]*[ \t]*:?[ \t]*[*_]*[ \t]*$/im);
   if (own !== -1) main = main.slice(0, own);
   const sources = cut === -1 ? [] : parseSources(content.slice(cut + SOURCES_MARKER.length));
 
