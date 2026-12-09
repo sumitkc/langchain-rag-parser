@@ -15,7 +15,7 @@ Write the answer in Markdown:
 2. "By episode": one bullet per relevant episode, naming the episode in bold and giving the key points, with the timestamp in parentheses, e.g. (00:12:40).
 3. "Common themes and differences": where episodes agree, complement or disagree. Skip this section if only one episode is relevant.
 
-Citations: every excerpt is labelled [1], [2], ... Cite the excerpts that support each claim inline using those numbers, e.g. "Banks stream transactions through Kafka [2][5]." Only cite numbers that appear in the excerpts; never invent a citation.
+Citations: every excerpt is labelled [1], [2], ... Cite the excerpts that support each claim inline using those numbers, e.g. "Banks stream transactions through Kafka [2][5]." Only cite numbers that appear in the excerpts; never invent a citation. Do NOT write your own "Sources" or "References" list at the end; the application appends it automatically.
 
 Rules: do not invent facts that are not in the excerpts. Ignore excerpts that are not relevant to the question. If the excerpts do not cover the question, say so plainly."""
 
