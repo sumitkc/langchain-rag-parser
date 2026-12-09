@@ -19,7 +19,7 @@ class Settings:
     openai_api_key: str | None = field(default_factory=lambda: os.getenv("OPENAI_API_KEY"))
     openai_model: str = field(default_factory=lambda: os.getenv("OPENAI_MODEL", "gpt-4o-mini"))
     cors_origins: list[str] = field(
-        default_factory=lambda: os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
+        default_factory=lambda: os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
     )
     # RAG settings
     chroma_dir: str = field(default_factory=lambda: os.getenv("CHROMA_DIR", str(STORE_DIR / "chroma")))
