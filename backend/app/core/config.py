@@ -14,7 +14,7 @@ STORE_DIR = Path(__file__).resolve().parents[3] / "store"
 
 @dataclass(frozen=True)
 class Settings:
-    app_name: str = "FastAPI Starter"
+    app_name: str = "langchain-rag-pipeline"
     version: str = "1.0.0"
     openai_api_key: str | None = field(default_factory=lambda: os.getenv("OPENAI_API_KEY"))
     openai_model: str = field(default_factory=lambda: os.getenv("OPENAI_MODEL", "gpt-4o-mini"))

@@ -1,4 +1,4 @@
-"""Helper functions for the FastAPI Starter app."""
+"""Helper functions for the langchain-rag-pipeline app."""
 
 from datetime import datetime, timezone
 
