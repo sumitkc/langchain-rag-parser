@@ -6,16 +6,96 @@ Ask questions across a library of podcast episodes and get one summary that draw
 
 Transcripts (or audio, which is transcribed first) are split into chunks, embedded, and stored in a Chroma vector database. A question retrieves the best chunks from every episode, and an LLM writes the summary from them.
 
-## How it works
+## Block diagram
 
+```mermaid
+flowchart LR
+    user(["User"])
+
+    subgraph frontend["Frontend: Next.js"]
+        ui["Chat UI<br/>history kept in localStorage"]
+    end
+
+    subgraph backend["Backend: Python"]
+        api["FastAPI<br/>/ask-streaming, /ask-text, /episodes, /health"]
+        retrieval["Hybrid retrieval<br/>chroma_store.py"]
+        answer["Prompt and citations<br/>answer.py"]
+        ingest["Ingest and chunking<br/>ingest.py, chunking.py"]
+        transcribe["Transcription<br/>transcribe.py"]
+    end
+
+    subgraph storage["Local storage: store/"]
+        audio[("audio/")]
+        transcripts[("transcripts/")]
+        chroma[("chroma/<br/>vector database")]
+    end
+
+    subgraph openai["OpenAI API"]
+        stt["gpt-4o-transcribe-diarize"]
+        emb["text-embedding-3-small"]
+        llm["gpt-4o-mini"]
+    end
+
+    user <--> ui
+    ui <-->|HTTP| api
+    api --> retrieval
+    api --> answer
+    retrieval <--> chroma
+    retrieval -->|embed question| emb
+    answer <-->|stream| llm
+    audio --> transcribe
+    transcribe <--> stt
+    transcribe --> transcripts
+    transcripts --> ingest
+    ingest -->|embed chunks| emb
+    ingest --> chroma
 ```
-AUDIO (optional)  mp3 → ffmpeg → OpenAI diarized transcription → store/transcripts/*.txt
-INGEST            transcript → parse speaker turns → chunk (one per question + its replies) → OpenAI embeddings
-                                   └→ Chroma (via LangChain): chunk text + vectors + episode/timestamp metadata
-QUERY             question → embed ─→ vector top-40 ─┐
-                           └→ keywords → BM25 top-40 ─┴→ RRF merge → max 4 chunks/episode → top 24
-                  → prompt grouped by episode → gpt-4o-mini → streamed to the chat UI
+
+## Workflow
+
+There are two flows: **indexing**, which you run when transcripts or audio change, and **asking**, which runs on every question.
+
+### Indexing
+
+```mermaid
+flowchart TD
+    A["Audio files<br/>(optional)"] -->|"transcribe.py: speaker-labelled transcription"| T["Transcripts<br/>.txt / .md"]
+    T --> H{"Same content and<br/>chunking settings<br/>as last run?"}
+    H -->|Yes| S["Skip the file"]
+    H -->|No| P["Parse speaker turns and timestamps"]
+    P --> C["Chunk: one question plus its replies"]
+    C --> E["Embed chunks with OpenAI"]
+    E --> D[("Chroma: text, vectors,<br/>episode and timestamp metadata")]
+    D --> R["Remove the file's old chunks, if any"]
 ```
+
+### Asking
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant UI as Chat UI
+    participant API as FastAPI
+    participant DB as Chroma + BM25
+    participant AI as OpenAI
+
+    U->>UI: Type a question
+    UI->>API: POST /ask-streaming (conversation so far)
+    API->>DB: Search with the latest question
+    DB->>AI: Embed the question
+    AI-->>DB: Question vector
+    Note over DB: Vector top 40 + BM25 top 40<br/>RRF merge, max 4 chunks per episode, keep 24
+    DB-->>API: Best chunks
+    API->>AI: Instructions, chat history, numbered excerpts, question
+    AI-->>API: Answer, streamed
+    API-->>UI: Answer text, streamed
+    API-->>UI: Sources list for the cited excerpts
+    UI-->>U: Formatted answer with citations
+```
+
+If nothing has been indexed yet, the API skips the LLM call and replies with instructions to run ingest.
+
+### Key design points
 
 - **Question-based chunking:** each chunk is one question plus every reply (from any number of speakers) until the next question, so retrieval and citations line up with real exchanges. See [Chunking](#chunking).
 - **Hybrid search:** vector search finds matches by meaning, keyword search (BM25) catches exact terms, and Reciprocal Rank Fusion merges the two lists.
