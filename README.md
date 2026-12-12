@@ -66,7 +66,7 @@ flowchart LR
         transcribe["Transcription<br/>audio_transcribe.py"]
     end
 
-    subgraph storage["Local storage: store/"]
+    subgraph storage["Local storage: backend/store/"]
         audio[("audio/")]
         transcripts[("transcripts/")]
         chroma[("chroma/<br/>vector database")]
@@ -171,11 +171,11 @@ backend/
   ingest.py          CLI: transcripts → Chroma (--show-chunks, --dry-run)
   audio_transcribe.py CLI: audio → transcripts (→ Chroma with --ingest)
   tests/             pytest suite
+  store/
+    transcripts/       .txt/.md transcripts (25 samples included)
+    audio/             audio files (5 short samples included)
+    chroma/            generated vector database (git-ignored)
 frontend/            Next.js chat UI
-store/
-  transcripts/       .txt/.md transcripts (25 samples included)
-  audio/             audio files (5 short samples included)
-  chroma/            generated vector database (git-ignored)
 ```
 
 ## Setup
@@ -202,7 +202,7 @@ copy .env.local.example .env.local
 
 ### 1. Add transcripts and index them
 
-Put transcripts in `store/transcripts/` in this format:
+Put transcripts in `backend/store/transcripts/` in this format:
 
 ```
 00:01:10 - Host:
@@ -222,15 +222,15 @@ Then, from `backend/`:
 ```
 `--preview N` limits how many characters of each chunk are printed (`--preview 0` prints all of it). In VS Code you can use the **Backend: Ingest Transcripts** run config.
 
-To rebuild from scratch, delete `store/chroma` and re-run ingest.
+To rebuild from scratch, delete `backend/store/chroma` and re-run ingest.
 
 ### 2. Or start from audio
 
-Put audio files (mp3, m4a, wav, mp4, flac...) in `store/audio/`, then:
+Put audio files (mp3, m4a, wav, mp4, flac...) in `backend/store/audio/`, then:
 ```
 .venv\Scripts\python audio_transcribe.py --ingest
 ```
-This transcribes each file with speaker labels (Speaker A, Speaker B), writes `store/transcripts/<name>.txt`, and adds it to Chroma. Files that already have a transcript are skipped. Use `--force` to redo them. In VS Code, use **Backend: Transcribe Audio + Ingest**.
+This transcribes each file with speaker labels (Speaker A, Speaker B), writes `backend/store/transcripts/<name>.txt`, and adds it to Chroma. Files that already have a transcript are skipped. Use `--force` to redo them. In VS Code, use **Backend: Transcribe Audio + Ingest**.
 
 Notes: audio over 25 MB is compressed and split into 30-minute pieces, and speaker labels may not match across pieces. Transcription is billed by OpenAI per audio minute.
 
@@ -280,16 +280,16 @@ Set these in `backend/.env` (all optional except the key):
 | `EMBEDDING_MODEL` | `text-embedding-3-small` | OpenAI embedding model |
 | `TOP_K` | `24` | Chunks sent to the LLM |
 | `MAX_CHUNKS_PER_EPISODE` | `4` | Cap per episode |
-| `CHROMA_DIR` | `store/chroma` | Chroma persistence directory |
+| `CHROMA_DIR` | `backend/store/chroma` | Chroma persistence directory |
 | `CHROMA_COLLECTION` | `podcast_chunks` | Chroma collection name |
 | `CHUNK_STRATEGY` | `question` | `question` = one chunk per question plus all replies until the next question; `tokens` = pack speaker turns up to `CHUNK_MAX_TOKENS` |
 | `CHUNK_QA_MAX_TOKENS` | `600` | `question` strategy: safety cap, a longer Q&A group is split |
 | `CHUNK_MAX_TOKENS` | `150` | `tokens` strategy: max tokens per chunk |
 | `CHUNK_OVERLAP_TURNS` | `1` | `tokens` strategy: turns repeated at the start of the next chunk |
-| `TRANSCRIPTS_DIR` | `store/transcripts` | Where transcripts live |
+| `TRANSCRIPTS_DIR` | `backend/store/transcripts` | Where transcripts live |
 | `CORS_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | Allowed frontend origins (comma-separated; must match the address in your browser exactly) |
 
-Changing the chunking settings re-ingests the affected files automatically. If you change the embedding model, delete `store/chroma` and re-run ingest, because vectors from different models can't be compared.
+Changing the chunking settings re-ingests the affected files automatically. If you change the embedding model, delete `backend/store/chroma` and re-run ingest, because vectors from different models can't be compared.
 
 ## Tests
 

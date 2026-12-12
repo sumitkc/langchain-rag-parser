@@ -2,7 +2,7 @@
 Electric cars are everywhere. Today we discuss electric vehicles and charging.
 
 00:00:06 - Speaker B:
-The technology has matured. Modern batteries give a range of three hundred kilometres or more, and the running costs are much lower than petrol cars.
+The technology has matured. Modern batteries give a range of three hundred kilometers or more, and the running costs are much lower than petrol cars.
 
 00:00:16 - Speaker A:
 Where do people charge?
@@ -14,7 +14,7 @@ Mostly at home overnight, which is cheap and convenient. Public fast chargers ma
 What are the challenges?
 
 00:00:31 - Speaker B:
-Charging infrastructure in apartments, the upfront price, and the pressure on the electricity grid when everyone plugs in at six in the evening.
+Charging infrastructure in apartments, the upfront price and the pressure on the electricity grid when everyone plugs in at six in the evening.
 
 00:00:41 - Speaker A:
 How is the grid coping?
@@ -30,3 +30,6 @@ It is improving. Used batteries can serve as home energy storage, and the metals
 
 00:01:05 - Speaker A:
 Great conversation. Thank you.
+
+00:01:09 - Speaker B:
+Thanks.

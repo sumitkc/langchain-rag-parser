@@ -8,8 +8,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# <repo>/store holds the transcripts, audio and the Chroma vector database.
-STORE_DIR = Path(__file__).resolve().parents[3] / "store"
+# backend/store holds the transcripts, audio and the Chroma vector database.
+STORE_DIR = Path(__file__).resolve().parents[2] / "store"
 
 
 @dataclass(frozen=True)

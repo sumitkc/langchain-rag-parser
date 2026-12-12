@@ -6,4 +6,4 @@ __pycache__/
 # generated
 *.tsbuildinfo
 .pytest_cache/
-store/chroma/
+backend/store/chroma/
