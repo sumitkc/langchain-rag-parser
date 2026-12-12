@@ -1,7 +1,7 @@
 """Turn podcast audio files into transcripts in the format the ingester expects.
 
 Usage (from backend/):
-    python -m app.rag.transcribe [audio_dir] [--force] [--ingest]
+    python audio_transcribe.py [audio_dir] [--force] [--ingest]
 
 Each audio file store/audio/<name>.mp3 becomes store/transcripts/<name>.txt:
 

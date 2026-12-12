@@ -1,5 +1,5 @@
 from app.rag.chunking import parse_transcript
-from app.rag.transcribe import Segment, format_ts, segments_to_transcript, speaker_label
+from audio_transcribe import Segment, format_ts, segments_to_transcript, speaker_label
 
 
 def test_format_ts():

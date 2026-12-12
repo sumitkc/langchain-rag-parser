@@ -63,7 +63,7 @@ flowchart LR
         retrieval["Hybrid retrieval<br/>chroma_store.py"]
         answer["Prompt and citations<br/>answer.py"]
         ingest["Ingest and chunking<br/>ingest.py, chunking.py"]
-        transcribe["Transcription<br/>transcribe.py"]
+        transcribe["Transcription<br/>audio_transcribe.py"]
     end
 
     subgraph storage["Local storage: store/"]
@@ -101,7 +101,7 @@ There are two flows: **indexing**, which you run when transcripts or audio chang
 
 ```mermaid
 flowchart TD
-    A["Audio files<br/>(optional)"] -->|"transcribe.py: speaker-labelled transcription"| T["Transcripts<br/>.txt / .md"]
+    A["Audio files<br/>(optional)"] -->|"audio_transcribe.py: speaker-labelled transcription"| T["Transcripts<br/>.txt / .md"]
     T --> H{"Same content and<br/>chunking settings<br/>as last run?"}
     H -->|Yes| S["Skip the file"]
     H -->|No| P["Parse speaker turns and timestamps"]
@@ -166,10 +166,10 @@ backend/
       chunking.py      parse "HH:MM:SS - Speaker:" transcripts; question-based and token-based chunking
       chroma_store.py  Chroma store: ingest + hybrid search (vector + BM25, RRF, per-episode cap)
       answer.py        prompt building, citations and streaming
-      transcribe.py    CLI: audio → transcripts (→ Chroma with --ingest)
     core/config.py     settings (env overridable)
   main.py            FastAPI app (uvicorn main:app)
   ingest.py          CLI: transcripts → Chroma (--show-chunks, --dry-run)
+  audio_transcribe.py CLI: audio → transcripts (→ Chroma with --ingest)
   tests/             pytest suite
 frontend/            Next.js chat UI
 store/
@@ -228,7 +228,7 @@ To rebuild from scratch, delete `store/chroma` and re-run ingest.
 
 Put audio files (mp3, m4a, wav, mp4, flac...) in `store/audio/`, then:
 ```
-.venv\Scripts\python -m app.rag.transcribe --ingest
+.venv\Scripts\python audio_transcribe.py --ingest
 ```
 This transcribes each file with speaker labels (Speaker A, Speaker B), writes `store/transcripts/<name>.txt`, and adds it to Chroma. Files that already have a transcript are skipped. Use `--force` to redo them. In VS Code, use **Backend: Transcribe Audio + Ingest**.
 

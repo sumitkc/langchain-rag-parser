@@ -49,7 +49,7 @@
             "name": "Backend: Transcribe Audio + Ingest",
             "type": "debugpy",
             "request": "launch",
-            "module": "app.rag.transcribe",
+            "module": "audio_transcribe",
             "args": ["--ingest", "--force"],
             "cwd": "${workspaceFolder}/backend",
             "python": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
