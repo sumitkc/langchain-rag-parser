@@ -6,6 +6,48 @@ Ask questions across a library of podcast episodes and get one summary that draw
 
 Transcripts (or audio, which is transcribed first) are split into chunks, embedded, and stored in a Chroma vector database. A question retrieves the best chunks from every episode, and an LLM writes the summary from them.
 
+## What it ingests
+
+Any podcast or talk, on any subject, as a timestamped `.txt` or `.md` transcript, or as audio that is transcribed first (see [Usage](#usage)). There is no fixed topic list and nothing to tag: topics don't need to be declared before ingest.
+
+The 25 sample episodes cover:
+
+| Area | Sample episodes |
+|---|---|
+| Data and AI | real-time fraud detection, MLOps, building RAG applications, LLM evaluation and guardrails, data quality and observability, customer churn prediction, supply chain forecasting, AI in healthcare diagnostics, product management for AI |
+| Software and infrastructure | Kafka event streaming, DevOps and CI/CD, microservices vs monoliths, Kubernetes, edge computing and IoT, cloud cost optimization, green software, developer productivity with AI assistants |
+| Security, privacy and finance | zero trust, data privacy and GDPR, open banking and APIs, personal finance |
+| Everyday topics | remote work, healthy sleep habits, electric vehicles, space exploration |
+
+## How search finds relevant information
+
+All episodes live in one searchable collection, so a question is matched against every chunk from every episode, whatever the episode's main topic.
+
+1. **Search by meaning:** the question is embedded and compared with the chunk embeddings. This can find a passage that says "catching scams as payments happen" for a question about "fraud detection". The best 40 chunks are kept.
+2. **Search by keyword:** BM25 ranks chunks that contain the question's words, which helps with names and exact terms such as "Kafka", "MQTT" or "GDPR". The best 40 are kept.
+3. **Merge:** Reciprocal Rank Fusion combines the two lists, so a chunk that ranks well in both rises to the top.
+4. **Spread across episodes:** at most 4 chunks are taken from any one episode, up to 24 in total.
+5. **Answer with sources:** the chunks go to the model, grouped by episode and numbered. The model cites the numbers, and the app builds the **Sources** list from each cited chunk's stored episode title and start and end times.
+
+### Example: one topic, several kinds of episode
+
+Kafka has its own episode, but it also comes up in episodes about other subjects. For "How is Kafka used across the episodes?", these are some of the passages in the sample transcripts that are relevant:
+
+| Episode | From | What it says about Kafka |
+|---|---|---|
+| Real Time Fraud Detection | 00:01:30 | Banks capture transaction events as they happen |
+| Supply Chain Forecasting | 00:03:50 | Sensor and scanner events give a live view of inventory and shipments |
+| Edge Computing And Iot | 00:03:50 | A gateway forwards device events into a backbone such as Kafka in the cloud |
+
+The answer summarises what was retrieved, with an inline citation such as `[2]` on each claim and a matching line under **Sources**, so you can check it against the transcript.
+
+### Limits to keep in mind
+
+- Only the latest question is used for search. Earlier chat turns go to the model but not to retrieval, so name the topic in follow-ups ("What about Kafka costs?" rather than "What about costs?").
+- There is no minimum relevance score. An off-topic question still retrieves chunks, and the model is instructed to say when they don't cover it.
+- With the 24-chunk and 4-per-episode limits, a very broad question may not include every relevant episode.
+- Keyword search matches whole words only ("vehicle" does not match "vehicles"). Search by meaning usually covers the gap.
+
 ## Block diagram
 
 ```mermaid
