@@ -21,6 +21,7 @@ class Settings:
     cors_origins: list[str] = field(
         default_factory=lambda: os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
     )
+    cors_origin_regex: str | None = field(default_factory=lambda: os.getenv("CORS_ORIGIN_REGEX") or None)
     # RAG settings
     chroma_dir: str = field(default_factory=lambda: os.getenv("CHROMA_DIR", str(STORE_DIR / "chroma")))
     chroma_collection: str = field(default_factory=lambda: os.getenv("CHROMA_COLLECTION", "podcast_chunks"))

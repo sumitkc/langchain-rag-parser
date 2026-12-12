@@ -288,6 +288,7 @@ Set these in `backend/.env` (all optional except the key):
 | `CHUNK_OVERLAP_TURNS` | `1` | `tokens` strategy: turns repeated at the start of the next chunk |
 | `TRANSCRIPTS_DIR` | `backend/store/transcripts` | Where transcripts live |
 | `CORS_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | Allowed frontend origins (comma-separated; must match the address in your browser exactly) |
+| `CORS_ORIGIN_REGEX` | none | Also allow origins that fully match this regular expression, e.g. Vercel preview URLs |
 
 Changing the chunking settings re-ingests the affected files automatically. If you change the embedding model, delete `backend/store/chroma` and re-run ingest, because vectors from different models can't be compared.
 
