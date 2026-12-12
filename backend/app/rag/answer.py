@@ -9,10 +9,11 @@ from app.rag.chroma_store import Hit
 
 SYSTEM_PROMPT = """You are a research assistant for a library of podcast transcripts.
 You are given excerpts retrieved from several episodes. Answer the user's question using ONLY these excerpts.
+Episodes are listed from most to least relevant to the question.
 
 Write the answer in Markdown:
 1. A short overall summary (2-4 sentences) of what was discussed on the topic.
-2. "By episode": one bullet per relevant episode, naming the episode in bold and giving the key points, with the timestamp in parentheses, e.g. (00:12:40).
+2. "By episode": one bullet per relevant episode, naming the episode in bold and giving the key points, with the timestamp in parentheses, e.g. (00:12:40). Keep the bullets in the order the episodes are listed, leaving out any that are not relevant.
 3. "Common themes and differences": where episodes agree, complement or disagree. Skip this section if only one episode is relevant.
 
 Citations: every excerpt is labelled [1], [2], ... Cite the excerpts that support each claim inline using those numbers, e.g. "Banks stream transactions through Kafka [2][5]." Only cite numbers that appear in the excerpts; never invent a citation.
@@ -21,18 +22,19 @@ Rules: do not invent facts that are not in the excerpts. Ignore excerpts that ar
 
 
 def numbered(hits: list[Hit]) -> list[tuple[int, Hit]]:
-    """Number the chunks 1..n in the order they appear in the prompt (by episode, then timestamp)."""
+    """Number the chunks 1..n in the order they appear in the prompt.
+
+    ``hits`` arrive most relevant first. They are grouped by episode, so episodes are ordered by
+    their best chunk and each episode's chunks stay in relevance order."""
     episodes: dict[int, list[Hit]] = {}
     for h in hits:
         episodes.setdefault(h.episode_id, []).append(h)
-    ordered: list[Hit] = []
-    for group in episodes.values():
-        ordered.extend(sorted(group, key=lambda h: h.start_ts))
+    ordered = [h for group in episodes.values() for h in group]
     return list(enumerate(ordered, start=1))
 
 
 def build_context(hits: list[Hit]) -> str:
-    """Group chunks by episode, in timestamp order, each labelled [n] so the model can cite it."""
+    """Group chunks by episode, most relevant first, each labelled [n] so the model can cite it."""
     blocks: list[str] = []
     current: int | None = None
     for n, h in numbered(hits):
